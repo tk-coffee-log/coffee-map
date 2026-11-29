@@ -6,13 +6,11 @@
   --f-display:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;
   --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
   --f-mono:var(--f-body);
-  --st-pick:#8A3E14; --st-seen:#5E5750; --st-empty:#A9A49B;
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#151311; --surface:#1F1B18; --ink:#EEE7DF; --muted:#A79D93; --line:#38322C;
   --roast:#D59D70; --roast-soft:#3A2A20; --leaf:#62C493; --warn:#E0A84A;
-  --mine-fill:#30271A; --mine-line:#8E6C34; --map:#24272A; color-scheme:dark;
-  --st-pick:#E3A56F; --st-seen:#C9BFB4; --st-empty:#6E665E}}
+  --mine-fill:#30271A; --mine-line:#8E6C34; --map:#24272A; color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -57,38 +55,20 @@ h2{font-size:19px;margin:36px 0 10px;line-height:1.4}
 .mk.unv{background:#fff;border:2px dashed #5E5750;width:16px;height:16px}
 .mk.here{background:var(--leaf);width:30px;height:30px}
 
-/* スタンプ：T/Kが行った店は押してあり、まだの店は空欄 */
-.stamp{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-size:17px;line-height:1;
-  color:var(--st-seen);border:2px solid currentColor;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3px currentColor;transform:rotate(-9deg);opacity:.92}
-.stamp.pick{color:var(--st-pick)}
-.stamp.unv{border:1.5px dashed var(--st-empty);box-shadow:none;transform:none;opacity:1}
-.stamp.big{width:64px;height:64px;font-size:28px;border-width:3px;box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px currentColor}
-.stamp.big.unv{border-width:2px;box-shadow:none}
-.sheet{display:grid;grid-template-columns:repeat(auto-fill,10px);gap:4px;margin:0}
-.sheet i{width:10px;height:10px;border-radius:50%;background:var(--st-seen)}
-.sheet i.pick{background:var(--st-pick)}
-.sheet i.unv{background:none;border:1px dashed var(--st-empty)}
-.tally{margin-top:12px}
-.tally .sheet{max-width:560px}
-.tally .meta-line{margin-top:8px}
 .meta-line b{font-family:var(--f-display);font-weight:400;font-size:17px;color:var(--ink)}
 h2 .n{font-size:14px;font-weight:500;color:var(--muted);margin-left:.5em}
 
-/* 店のリスト：1つの台紙に、スタンプと店を並べる */
+/* 店のリスト：1つの台紙に店を並べる */
 .shoplist{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .shoplist li+li{border-top:1px solid var(--line)}
-.shop-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.shop-row{display:block;padding:14px 16px;text-decoration:none;color:var(--ink)}
 .shop-row:hover{background:var(--roast-soft)}
-.shop-row .stamp{margin-top:2px}
 .shop-row .rb{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .shop-row .nm{font-weight:700;font-size:16px;line-height:1.45}
 .shop-row .badge{margin:3px 0 0}
 .shop-row .sub{font-size:12.5px;color:var(--muted)}
 .shop-row .memo{font-size:14px;line-height:1.65;margin-top:4px}
 .badge{display:inline-block;font-size:11.5px;font-weight:700;line-height:1.5;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px;background:var(--mine-fill);border:1px solid var(--mine-line);color:var(--ink)}
-.shop-h{display:flex;align-items:center;gap:16px;margin-top:12px}
-.shop-h h1{margin:0}
-.shop-h .meta-line{margin-top:4px}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;padding:0;list-style:none}
 .tags li{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted)}
 .sect-note{font-size:13px;color:var(--muted);margin:-4px 0 10px}
@@ -140,8 +120,6 @@ main.top h2{margin:0 0 12px;font-size:21px}
 .area-grid .art{aspect-ratio:360/130;overflow:hidden}
 .area-grid .art svg,.pick-card .art svg{display:block;width:100%;height:100%}
 .area-grid .body{padding:10px 14px 14px;display:flex;flex-direction:column;gap:6px}
-.area-grid .sheet{grid-template-columns:repeat(auto-fill,7px);gap:3px}
-.area-grid .sheet i{width:7px;height:7px}
 .area-grid b .n{font-size:13px;font-weight:500;color:var(--muted);margin-left:.5em}
 .area-grid b{font-size:18px}
 .area-grid .meta{font-size:12px;color:var(--muted)}
@@ -170,3 +148,5 @@ main.top h2{margin:0 0 12px;font-size:21px}
 @media (prefers-reduced-motion:reduce){.area-grid a{transition:none}}
 
 main.top section.hero{margin-top:0}
+
+.badge.unv{background:none;border-style:dashed;border-color:var(--muted);color:var(--muted);font-weight:500}
