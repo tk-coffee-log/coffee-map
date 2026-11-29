@@ -150,3 +150,11 @@ main.top h2{margin:0 0 12px;font-size:21px}
 main.top section.hero{margin-top:0}
 
 .badge.unv{background:none;border-style:dashed;border-color:var(--muted);color:var(--muted);font-weight:500}
+
+/* noteの見出し画像（T/K の自作イラスト） */
+.eye-link{display:block;margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.eye-link img,.pick-card .art img{display:block;width:100%;height:auto}
+.pick-card .art img{height:100%;object-fit:cover}
+.note-list a.has-eye{grid-template-columns:112px 1fr;column-gap:14px;align-items:start}
+.note-list .thumb{grid-row:span 3;width:112px;height:auto;aspect-ratio:1684/882;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.note-list a.has-eye time{grid-row:auto;padding-top:0}
