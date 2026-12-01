@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-XW0LWdW5L1TjgZ6uh/o5sxjBDVc33A2HTOWrmewXAeM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cyberjapandata.gsi.go.jp; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-u2do0fsYOxeM63Cr/yJ1W2U1XI/eu3erbUH6h6gXoEE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cyberjapandata.gsi.go.jp; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>地図で探す｜Coffee Map 神奈川</title>
@@ -886,7 +886,7 @@ function renderList(){
   const mine=vis.filter(s=>!s.u), unv=vis.filter(s=>s.u);
   $("content").innerHTML=`<p class="count">T/Kが紹介した店 ${mine.length}軒</p>`+
     (mine.length?mine.map(itemHTML).join(""):`<p class="empty">${unv.length?"このエリアでT/Kが紹介した店はまだありません":"該当する店がありません"}</p>`)+
-    (unv.length?`<p class="count sect">まだ行っていない店 ${unv.length}軒<span>メディアで紹介されている店</span></p>`+unv.map(itemHTML).join(""):"");
+    (unv.length?`<p class="count sect">メディアで紹介されている店 ${unv.length}軒<span>T/Kの記事はまだない店</span></p>`+unv.map(itemHTML).join(""):"");
 }
 const areaShops=()=>order(shops.filter(s=>s.a===state.area));
 const numbered=()=>state.tab==="list"&&state.area!=="すべて";
@@ -1011,10 +1011,10 @@ function renderDetail(id){
         <p class="fine">営業時間は「マップ」で確認してください${s.lat==null?"。地図上の位置はまだ登録していません":""}</p>
       </div>
       <div class="unv-note">
-        <p class="h" style="margin:0">まだ行っていない店</p>
+        <p class="h" style="margin:0">メディアで紹介されている店</p>
         <span>${esc(s.m)}</span>
         <div class="tags">${s.t.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
-        <span class="fine" style="margin:0">T/K Coffee Log ではまだ紹介していない店です。下の紹介記事をもとに載せています。</span>
+        <span class="fine" style="margin:0">T/K Coffee Log の記事はまだない店です。下の紹介記事をもとに載せています。</span>
       </div>`:`<div>
         <dl class="rows">
           <div><dt>営業</dt><dd>${esc(s.hrs||"—")}</dd></div>
