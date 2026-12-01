@@ -158,3 +158,10 @@ main.top section.hero{margin-top:0}
 .note-list a.has-eye{grid-template-columns:112px 1fr;column-gap:14px;align-items:start}
 .note-list .thumb{grid-row:span 3;width:112px;height:auto;aspect-ratio:1684/882;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .note-list a.has-eye time{grid-row:auto;padding-top:0}
+
+/* トップ：おすすめ一覧 */
+main.top section.rec h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:17px;margin:26px 0 10px}
+.rec h3 .more{font-size:13px;font-weight:500}
+.shop-row .tk{font-size:12.5px;color:var(--warn);margin-top:4px}
+.hero-upd{margin:14px 0 0;font-size:12.5px;color:#D9C7B2}
+main.wrap section h3{font-size:16px;margin:22px 0 4px}
